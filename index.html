@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>你好，世界</title>
+    <title>你好，世界 👋</title>
     <style>
         * {
             margin: 0;
@@ -11,34 +11,154 @@
             box-sizing: border-box;
         }
 
+        :root {
+            --bg-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --bg-secondary: rgba(255, 255, 255, 0.1);
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.85);
+            --text-muted: rgba(255, 255, 255, 0.6);
+            --card-bg: rgba(255, 255, 255, 0.12);
+            --card-border: rgba(255, 255, 255, 0.2);
+            --card-hover: rgba(255, 255, 255, 0.2);
+            --accent: #ffd700;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+            --nav-bg: rgba(255, 255, 255, 0.08);
+            --nav-border: rgba(255, 255, 255, 0.15);
+        }
+
+        body.light {
+            --bg-primary: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            --bg-secondary: rgba(255, 255, 255, 0.5);
+            --text-primary: #2d3748;
+            --text-secondary: #4a5568;
+            --text-muted: #718096;
+            --card-bg: rgba(255, 255, 255, 0.7);
+            --card-border: rgba(0, 0, 0, 0.08);
+            --card-hover: rgba(255, 255, 255, 0.95);
+            --accent: #667eea;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+            --nav-bg: rgba(255, 255, 255, 0.6);
+            --nav-border: rgba(0, 0, 0, 0.06);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans CJK SC", sans-serif;
+            min-height: 100vh;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background 0.5s ease, color 0.3s ease;
+        }
+
+        /* 导航栏 */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: var(--nav-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--nav-border);
+        }
+
+        .nav-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .theme-toggle {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            color: var(--text-primary);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            background: var(--card-hover);
+            transform: rotate(15deg);
+        }
+
+        /* 英雄区 */
+        .hero {
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
             overflow: hidden;
+            padding: 64px 2rem 2rem;
         }
 
-        .container {
+        .hero-content {
             text-align: center;
-            color: #fff;
             z-index: 2;
-        }
-
-        .greeting {
-            font-size: clamp(2.5rem, 8vw, 5rem);
-            font-weight: 700;
-            margin-bottom: 1rem;
             animation: fadeInUp 1s ease-out;
         }
 
-        .subtitle {
-            font-size: clamp(1rem, 3vw, 1.5rem);
-            opacity: 0.9;
-            font-weight: 300;
-            animation: fadeInUp 1s ease-out 0.3s both;
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: var(--card-bg);
+            border: 3px solid var(--card-border);
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            box-shadow: var(--shadow);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .greeting {
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            line-height: 1.2;
         }
 
         .wave {
@@ -47,51 +167,330 @@
             transform-origin: 70% 70%;
         }
 
-        .footer {
-            position: absolute;
-            bottom: 2rem;
-            width: 100%;
-            text-align: center;
-            color: rgba(255, 255, 255, 0.6);
-            font-size: 0.85rem;
-            animation: fadeInUp 1s ease-out 0.6s both;
+        .subtitle {
+            font-size: clamp(1rem, 2.5vw, 1.35rem);
+            color: var(--text-secondary);
+            font-weight: 300;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease-out 0.2s both;
         }
 
-        .circles {
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        .btn {
+            padding: 0.85rem 2rem;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #2d3748;
+            box-shadow: var(--shadow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-secondary {
+            background: var(--card-bg);
+            color: var(--text-primary);
+            border: 1px solid var(--card-border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--card-hover);
+            transform: translateY(-2px);
+        }
+
+        .scroll-hint {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            animation: bounce 2s infinite;
+            z-index: 2;
+        }
+
+        .scroll-hint::after {
+            content: "↓";
+            display: block;
+            text-align: center;
+            margin-top: 0.3rem;
+            font-size: 1rem;
+        }
+
+        /* 区块通用样式 */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            font-weight: 700;
+            margin-bottom: 3rem;
+        }
+
+        .section-title span {
+            color: var(--accent);
+        }
+
+        /* 关于区块 */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .about-text {
+            line-height: 1.8;
+            color: var(--text-secondary);
+        }
+
+        .about-text p {
+            margin-bottom: 1rem;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            background: var(--card-hover);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 0.3rem;
+        }
+
+        /* 技能区块 */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.2rem;
+        }
+
+        .skill-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+
+        .skill-card:hover {
+            background: var(--card-hover);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow);
+        }
+
+        .skill-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .skill-name {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .skill-bar {
+            height: 6px;
+            background: var(--card-border);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: var(--accent);
+            border-radius: 3px;
+            width: 0;
+            transition: width 1.5s ease;
+        }
+
+        /* 项目区块 */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card:hover {
+            background: var(--card-hover);
+            transform: translateY(-6px);
+            box-shadow: var(--shadow);
+        }
+
+        .project-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.6rem;
+        }
+
+        .project-desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .project-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background: var(--accent);
+            color: #2d3748;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        /* 联系区块 */
+        .contact-section {
+            text-align: center;
+        }
+
+        .contact-text {
+            color: var(--text-secondary);
+            max-width: 500px;
+            margin: 0 auto 2rem;
+            line-height: 1.8;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: var(--card-hover);
+            transform: translateY(-4px) scale(1.1);
+            box-shadow: var(--shadow);
+        }
+
+        /* 页脚 */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--card-border);
+        }
+
+        /* 背景气泡动画 */
+        .bubbles {
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
             overflow: hidden;
-            z-index: 1;
+            z-index: 0;
+            pointer-events: none;
         }
 
-        .circles li {
+        .bubbles li {
             position: absolute;
             display: block;
             list-style: none;
-            width: 20px;
-            height: 20px;
-            background: rgba(255, 255, 255, 0.15);
-            animation: rise 25s infinite linear;
+            background: var(--bg-secondary);
             border-radius: 50%;
+            animation: rise 25s infinite linear;
         }
 
-        .circles li:nth-child(1) { left: 10%; width: 80px; height: 80px; animation-delay: 0s; }
-        .circles li:nth-child(2) { left: 20%; width: 30px; height: 30px; animation-delay: 2s; animation-duration: 17s; }
-        .circles li:nth-child(3) { left: 25%; width: 50px; height: 50px; animation-delay: 4s; }
-        .circles li:nth-child(4) { left: 40%; width: 60px; height: 60px; animation-delay: 0s; animation-duration: 22s; }
-        .circles li:nth-child(5) { left: 55%; width: 20px; height: 20px; animation-delay: 0s; }
-        .circles li:nth-child(6) { left: 65%; width: 110px; height: 110px; animation-delay: 3s; }
-        .circles li:nth-child(7) { left: 75%; width: 40px; height: 40px; animation-delay: 7s; }
-        .circles li:nth-child(8) { left: 85%; width: 35px; height: 35px; animation-delay: 5s; animation-duration: 40s; }
-        .circles li:nth-child(9) { left: 90%; width: 25px; height: 25px; animation-delay: 2s; }
-        .circles li:nth-child(10) { left: 95%; width: 90px; height: 90px; animation-delay: 6s; }
+        .bubbles li:nth-child(1) { left: 10%; width: 80px; height: 80px; animation-delay: 0s; }
+        .bubbles li:nth-child(2) { left: 20%; width: 30px; height: 30px; animation-delay: 2s; animation-duration: 17s; }
+        .bubbles li:nth-child(3) { left: 25%; width: 50px; height: 50px; animation-delay: 4s; }
+        .bubbles li:nth-child(4) { left: 40%; width: 60px; height: 60px; animation-delay: 0s; animation-duration: 22s; }
+        .bubbles li:nth-child(5) { left: 55%; width: 20px; height: 20px; animation-delay: 0s; }
+        .bubbles li:nth-child(6) { left: 65%; width: 110px; height: 110px; animation-delay: 3s; }
+        .bubbles li:nth-child(7) { left: 75%; width: 40px; height: 40px; animation-delay: 7s; }
+        .bubbles li:nth-child(8) { left: 85%; width: 35px; height: 35px; animation-delay: 5s; animation-duration: 40s; }
+        .bubbles li:nth-child(9) { left: 90%; width: 25px; height: 25px; animation-delay: 2s; }
+        .bubbles li:nth-child(10) { left: 95%; width: 90px; height: 90px; animation-delay: 6s; }
 
+        /* 动画 */
         @keyframes rise {
-            0% { transform: translateY(0) rotate(0deg); border-radius: 50%; opacity: 1; }
-            100% { transform: translateY(-1000px) rotate(720deg); border-radius: 50%; opacity: 0; }
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0.6; }
+            100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
         }
 
         @keyframes fadeInUp {
@@ -107,19 +506,304 @@
             50% { transform: rotate(10deg); }
             60% { transform: rotate(0deg); }
         }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        /* 滚动显现动画 */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .nav-container {
+                padding: 0 1rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .nav-links li:not(:last-child) {
+                display: none;
+            }
+
+            section {
+                padding: 3rem 1rem;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-stats {
+                order: -1;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .avatar {
+                width: 90px;
+                height: 90px;
+                font-size: 2.5rem;
+            }
+        }
     </style>
 </head>
 <body>
-    <ul class="circles">
-        <li></li><li></li><li></li><li></li><li></li>
-        <li></li><li></li><li></li><li></li><li></li>
-    </ul>
-    <div class="container">
-        <h1 class="greeting">你好，世界 <span class="wave">👋</span></h1>
-        <p class="subtitle">这是一个部署在 GitHub Pages 上的单页面网站</p>
-    </div>
-    <div class="footer">
-        &copy; 2026 · 部署于 GitHub Pages
-    </div>
+    <!-- 导航栏 -->
+    <nav>
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span>🚀</span>
+                <span>Hello World</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">首页</a></li>
+                <li><a href="#about">关于</a></li>
+                <li><a href="#skills">技能</a></li>
+                <li><a href="#projects">项目</a></li>
+                <li><a href="#contact">联系</a></li>
+                <li>
+                    <button class="theme-toggle" id="themeToggle" title="切换主题">
+                        🌙
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 英雄区 -->
+    <section class="hero" id="home">
+        <ul class="bubbles">
+            <li></li><li></li><li></li><li></li><li></li>
+            <li></li><li></li><li></li><li></li><li></li>
+        </ul>
+        <div class="hero-content">
+            <div class="avatar">👨‍💻</div>
+            <h1 class="greeting">你好，世界 <span class="wave">👋</span></h1>
+            <p class="subtitle">这是一个部署在 GitHub Pages 上的单页面网站</p>
+            <div class="cta-buttons">
+                <a href="#projects" class="btn btn-primary">查看项目</a>
+                <a href="#contact" class="btn btn-secondary">联系我</a>
+            </div>
+        </div>
+        <div class="scroll-hint">向下滚动</div>
+    </section>
+
+    <!-- 关于 -->
+    <section id="about">
+        <h2 class="section-title reveal">关于<span>我</span></h2>
+        <div class="about-grid">
+            <div class="about-text reveal">
+                <p>欢迎来到我的个人网站！👋 这是一个使用纯 HTML、CSS 和 JavaScript 构建的单页应用，部署在 GitHub Pages 上。</p>
+                <p>我热爱技术，喜欢探索新的工具和框架。这个网站就是一个小小的实验场，用来测试各种前端效果和部署方案。</p>
+                <p>如果你也对 Web 开发感兴趣，欢迎一起交流学习！</p>
+            </div>
+            <div class="about-stats reveal">
+                <div class="stat-card">
+                    <div class="stat-number">100+</div>
+                    <div class="stat-label">代码提交</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">10+</div>
+                    <div class="stat-label">开源项目</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">5+</div>
+                    <div class="stat-label">技术栈</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">∞</div>
+                    <div class="stat-label">学习热情</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 技能 -->
+    <section id="skills">
+        <h2 class="section-title reveal">技术<span>栈</span></h2>
+        <div class="skills-grid">
+            <div class="skill-card reveal">
+                <div class="skill-icon">🌐</div>
+                <div class="skill-name">HTML / CSS</div>
+                <div class="skill-bar"><div class="skill-progress" data-width="90"></div></div>
+            </div>
+            <div class="skill-card reveal">
+                <div class="skill-icon">⚡</div>
+                <div class="skill-name">JavaScript</div>
+                <div class="skill-bar"><div class="skill-progress" data-width="85"></div></div>
+            </div>
+            <div class="skill-card reveal">
+                <div class="skill-icon">⚛️</div>
+                <div class="skill-name">React</div>
+                <div class="skill-bar"><div class="skill-progress" data-width="75"></div></div>
+            </div>
+            <div class="skill-card reveal">
+                <div class="skill-icon">🐍</div>
+                <div class="skill-name">Python</div>
+                <div class="skill-bar"><div class="skill-progress" data-width="80"></div></div>
+            </div>
+            <div class="skill-card reveal">
+                <div class="skill-icon">🐙</div>
+                <div class="skill-name">Git / GitHub</div>
+                <div class="skill-bar"><div class="skill-progress" data-width="90"></div></div>
+            </div>
+            <div class="skill-card reveal">
+                <div class="skill-icon">☁️</div>
+                <div class="skill-name">DevOps</div>
+                <div class="skill-bar"><div class="skill-progress" data-width="70"></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 项目 -->
+    <section id="projects">
+        <h2 class="section-title reveal">精选<span>项目</span></h2>
+        <div class="projects-grid">
+            <div class="project-card reveal">
+                <div class="project-icon">🌍</div>
+                <h3 class="project-title">个人网站</h3>
+                <p class="project-desc">你正在浏览的这个网站！纯 HTML/CSS/JS 构建，支持深色模式，部署在 GitHub Pages 上。</p>
+                <div class="project-tags">
+                    <span class="tag">HTML</span>
+                    <span class="tag">CSS</span>
+                    <span class="tag">JavaScript</span>
+                </div>
+            </div>
+            <div class="project-card reveal">
+                <div class="project-icon">📊</div>
+                <h3 class="project-title">数据可视化</h3>
+                <p class="project-desc">基于前端图表库的数据可视化项目，展示各类数据的动态交互图表。</p>
+                <div class="project-tags">
+                    <span class="tag">D3.js</span>
+                    <span class="tag">数据</span>
+                    <span class="tag">交互</span>
+                </div>
+            </div>
+            <div class="project-card reveal">
+                <div class="project-icon">🤖</div>
+                <h3 class="project-title">AI 小工具</h3>
+                <p class="project-desc">一系列实用的 AI 小工具集合，包括文本生成、图像识别等有趣功能。</p>
+                <div class="project-tags">
+                    <span class="tag">AI</span>
+                    <span class="tag">Python</span>
+                    <span class="tag">API</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系 -->
+    <section id="contact" class="contact-section">
+        <h2 class="section-title reveal">联系<span>我</span></h2>
+        <p class="contact-text reveal">
+            如果你对我的项目感兴趣，或者想一起交流技术、合作开发，欢迎通过以下方式找到我！
+        </p>
+        <div class="social-links reveal">
+            <a href="https://github.com/" class="social-link" target="_blank" title="GitHub">🐙</a>
+            <a href="mailto:hello@example.com" class="social-link" title="邮箱">📧</a>
+            <a href="#" class="social-link" title="微信">💬</a>
+            <a href="#" class="social-link" title="微博">🐦</a>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <p>&copy; 2026 Hello World · 部署于 GitHub Pages · 用 ❤️ 打造</p>
+    </footer>
+
+    <script>
+        // 主题切换
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'light') {
+            body.classList.add('light');
+            themeToggle.textContent = '☀️';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('light');
+            const isLight = body.classList.contains('light');
+            themeToggle.textContent = isLight ? '☀️' : '🌙';
+            localStorage.setItem('theme', isLight ? 'light' : 'dark');
+        });
+
+        // 滚动显现动画
+        const revealElements = document.querySelectorAll('.reveal');
+
+        function checkReveal() {
+            const windowHeight = window.innerHeight;
+            const revealPoint = 100;
+
+            revealElements.forEach(el => {
+                const top = el.getBoundingClientRect().top;
+                if (top < windowHeight - revealPoint) {
+                    el.classList.add('active');
+                }
+            });
+        }
+
+        // 技能条动画
+        function animateSkillBars() {
+            const skillBars = document.querySelectorAll('.skill-progress');
+            skillBars.forEach(bar => {
+                const rect = bar.getBoundingClientRect();
+                if (rect.top < window.innerHeight - 100 && bar.style.width === '0%') {
+                    const width = bar.getAttribute('data-width');
+                    bar.style.width = width + '%';
+                }
+            });
+        }
+
+        window.addEventListener('scroll', () => {
+            checkReveal();
+            animateSkillBars();
+        });
+
+        // 初始检查
+        checkReveal();
+        animateSkillBars();
+
+        // 导航栏滚动效果
+        let lastScroll = 0;
+        const nav = document.querySelector('nav');
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            if (currentScroll > 100) {
+                nav.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.1)';
+            } else {
+                nav.style.boxShadow = 'none';
+            }
+            lastScroll = currentScroll;
+        });
+    </script>
 </body>
 </html>

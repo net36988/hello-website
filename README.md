@@ -1,26 +1,29 @@
 # 你好，世界 👋
 
-一个部署在 GitHub Pages 上的单页面打招呼网站。
+一个部署在 GitHub Pages 上的单页面个人网站。
 
-## 本地预览
+## ✨ 特性
+
+- 🎨 **深色/浅色主题切换** - 点击右上角按钮切换，偏好自动保存
+- 📱 **响应式设计** - 完美适配手机、平板、桌面
+- 🎯 **滚动动画** - 元素渐入效果，技能条动态填充
+- 🌊 **背景气泡动画** - 优雅的浮动气泡背景
+- 🚀 **纯静态** - 零依赖，单文件部署
+
+## 📂 页面结构
+
+- **首页 Hero** - 打招呼 + CTA 按钮
+- **关于我** - 个人介绍 + 数据统计卡片
+- **技术栈** - 技能展示 + 进度条动画
+- **精选项目** - 项目卡片网格
+- **联系方式** - 社交媒体链接
+
+## 🖥️ 本地预览
 
 直接用浏览器打开 `index.html` 即可。
 
-## 部署到 GitHub Pages
+## 🚀 部署到 GitHub Pages
 
-1. 在 GitHub 上创建一个新仓库（例如 `hello-website`）
-2. 将本项目推送到该仓库的 `main` 分支
-3. 进入仓库 Settings → Pages → Source 选择 **GitHub Actions**
-4. 推送代码后，`.github/workflows/pages.yml` 会自动部署
-5. 部署完成后，访问 `https://<你的用户名>.github.io/hello-website/` 即可看到网站
-
-## 快速推送命令
-
-```bash
-git init
-git add .
-git commit -m "feat: 添加打招呼单页面网站"
-git branch -M main
-git remote add origin https://github.com/<你的用户名>/hello-website.git
-git push -u origin main
-```
+1. 仓库 `main` 分支根目录包含 `index.html`
+2. 仓库 Settings → Pages → Source 选择 **Deploy from a branch**，分支选 `main`，目录选 `/ (root)`
+3. 推送代码后自动部署，访问 `https://<你的用户名>.github.io/<仓库名>/`
